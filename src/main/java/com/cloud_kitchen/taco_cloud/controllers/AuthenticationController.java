@@ -4,6 +4,7 @@ import com.cloud_kitchen.taco_cloud.dtos.LoginRequestDto;
 import com.cloud_kitchen.taco_cloud.dtos.UserSignupRequestDto;
 import com.cloud_kitchen.taco_cloud.models.User;
 import com.cloud_kitchen.taco_cloud.repositories.UserRepository;
+import com.cloud_kitchen.taco_cloud.services.IAuthenticationService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -21,10 +22,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class AuthenticationController {
 
     @Autowired
-    private UserRepository userRepository;
+    private final IAuthenticationService authenticationService;
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+    public AuthenticationController(IAuthenticationService authenticationService) {
+        this.authenticationService = authenticationService;
+    }
 
     @GetMapping("/register")
     public String register(Model model) {
@@ -47,11 +49,9 @@ public class AuthenticationController {
             return "signup";
         }
 
-        userRepository.save(new User(null,
-                userSignupDto.getUsername(),
+        authenticationService.processNewUserRegistration(userSignupDto.getUsername(),
                 userSignupDto.getEmail(),
-                passwordEncoder.encode(userSignupDto.getPassword()))
-        );
+                userSignupDto.getPassword());
 
         return "redirect:/auth/login";
     }
@@ -62,8 +62,7 @@ public class AuthenticationController {
             return "login";
         }
 
-        User user = userRepository.findByUsername(loginDto.getUsername()).get();
-        if (user.getPassword().equals(passwordEncoder.encode(loginDto.getPassword()))) {
+        if (authenticationService.validateLogin(loginDto.getUsername(), loginDto.getPassword())) {
             return "design";
         }
 
