@@ -12,7 +12,9 @@
         </div>
     </div>
 
-    <a th:href="@{/order/current}">Order</a>
+    <form method="post" th:action="@{/order}" th:object="${order}">
+        <button type="submit">Order</button>
+    </form>
     <a th:href="@{/design}">Create another Taco</a>
 
 </head>

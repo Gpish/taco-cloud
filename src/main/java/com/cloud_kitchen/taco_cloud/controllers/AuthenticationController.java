@@ -28,13 +28,20 @@ public class AuthenticationController {
 
     @GetMapping("/register")
     public String register(Model model) {
-        model.addAttribute("userSignupDto", new UserSignupRequestDto());
+        model.addAttribute("userSignupRequestDto", new UserSignupRequestDto());
 
         return "signup";
     }
 
+    @GetMapping("/login")
+    public String login(Model model) {
+        model.addAttribute("loginRequestDto", new LoginRequestDto());
+
+        return "login";
+    }
+
     @PostMapping("/register")
-    public String processRegistration(@Valid @ModelAttribute(name = "userSignupDto") UserSignupRequestDto userSignupDto,
+    public String processRegistration(@Valid @ModelAttribute("userSignupRequestDto") UserSignupRequestDto userSignupDto,
                                       Errors errors) {
         if (errors.hasErrors()) {
             return "signup";
@@ -46,11 +53,11 @@ public class AuthenticationController {
                 passwordEncoder.encode(userSignupDto.getPassword()))
         );
 
-        return "login";
+        return "redirect:/auth/login";
     }
 
     @PostMapping("/login")
-    public String login(@Valid @ModelAttribute(name = "loginDto") LoginRequestDto loginDto, Errors errors) {
+    public String processLoginRequest(@Valid @ModelAttribute(name = "loginDto") LoginRequestDto loginDto, Errors errors) {
         if (errors.hasErrors()) {
             return "login";
         }

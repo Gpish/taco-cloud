@@ -9,7 +9,7 @@
     <img src="../static/images/TacoCloud.png" th:src="@{/images/TacoCloud.png}" height="321" width="449" alt="Taco Cloud Logo"/>
 
     <h2>Sign up:</h2>
-    <form method="post" th:object="${userSignupDto}">
+    <form method="post" th:object="${userSignupRequestDto}">
 
         <label th:for="username">
             Username: <input type="text" th:field="*{username}" id="username" />
@@ -19,14 +19,14 @@
         </label>
 
         <label th:for="password">
-            Name <input type="password" th:field="*{password}" id="password" />
+            Password: <input type="password" th:field="*{password}" id="password" />
             <span class="validation-error"
                   th:if="${#fields.hasErrors('password')}"
                   th:errors="*{password}">Password Error</span>
         </label>
 
         <label th:for="email">
-            Name <input type="email" th:field="*{email}" id="email" />
+            Email: <input type="email" th:field="*{email}" id="email" />
             <span class="validation-error"
                   th:if="${#fields.hasErrors('email')}"
                   th:errors="*{email}">Email Error</span>

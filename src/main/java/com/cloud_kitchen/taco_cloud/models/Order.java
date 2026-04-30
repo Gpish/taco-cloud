@@ -1,14 +1,8 @@
 package com.cloud_kitchen.taco_cloud.models;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Digits;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.Fetch;
-import org.hibernate.validator.constraints.CreditCardNumber;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -19,14 +13,19 @@ import java.util.List;
 @Entity
 @Table(name = "orders")
 public class Order implements Serializable {
+    /**
+     *  Needs to implement Serializable since Order objects
+     *  are stored in HTTP sessions and passed around
+     *  with network calls
+     */
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @NotBlank(message = "Name is required")
-    @Column(name = "ordered_by")
-    private String customerName;
+    @JoinColumn(name = "user_id")
+    @ManyToOne
+    private User user;
 
     @ManyToMany
     @JoinTable(
