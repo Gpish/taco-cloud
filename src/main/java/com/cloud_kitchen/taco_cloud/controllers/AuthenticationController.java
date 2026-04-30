@@ -1,0 +1,65 @@
+package com.cloud_kitchen.taco_cloud.controllers;
+
+import com.cloud_kitchen.taco_cloud.dtos.LoginRequestDto;
+import com.cloud_kitchen.taco_cloud.dtos.UserSignupRequestDto;
+import com.cloud_kitchen.taco_cloud.models.User;
+import com.cloud_kitchen.taco_cloud.repositories.UserRepository;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.Errors;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+@RequestMapping("/auth")
+public class AuthenticationController {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @GetMapping("/register")
+    public String register(Model model) {
+        model.addAttribute("userSignupDto", new UserSignupRequestDto());
+
+        return "signup";
+    }
+
+    @PostMapping("/register")
+    public String processRegistration(@Valid @ModelAttribute(name = "userSignupDto") UserSignupRequestDto userSignupDto,
+                                      Errors errors) {
+        if (errors.hasErrors()) {
+            return "signup";
+        }
+
+        userRepository.save(new User(null,
+                userSignupDto.getUsername(),
+                userSignupDto.getEmail(),
+                passwordEncoder.encode(userSignupDto.getPassword()))
+        );
+
+        return "login";
+    }
+
+    @PostMapping("/login")
+    public String login(@Valid @ModelAttribute(name = "loginDto") LoginRequestDto loginDto, Errors errors) {
+        if (errors.hasErrors()) {
+            return "login";
+        }
+
+        User user = userRepository.findByUsername(loginDto.getUsername()).get();
+        if (user.getPassword().equals(passwordEncoder.encode(loginDto.getPassword()))) {
+            return "design";
+        }
+
+        return "login";
+    }
+}

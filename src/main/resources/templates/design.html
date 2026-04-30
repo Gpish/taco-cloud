@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>Design Your Taco</title>
+</head>
+<body>
+    <h1>Design Taco!</h1>
+    <img src="../static/images/TacoCloud.png" th:src="@{/images/TacoCloud.png}" height="321" width="449" alt="Taco Cloud Logo"/>
+
+    <div class="debug">
+        <p>GET call on designForm() count = <span th:text="${designCallCount}">designCallCount</span></p>
+        <h3>Current state of Taco object</h3>
+        <p>Taco Name : <span th:text="${taco.name}"></span></p>
+        <p>Ingredients : <span th:each="ingredient : ${taco.ingredients}" th:text="${ingredient.name}"> Ingredient </span></p>
+    </div>
+
+    <div class="debug">
+        <h3>Current Order List</h3>
+        <div class="debug order" th:each="taco : ${order.tacos}">
+            <p>Taco Name : <span th:text="${taco.name}"></span></p>
+            <p>Ingredients : <span th:each="ingredient : ${taco.ingredients}" th:text="${ingredient.name}"> Ingredient </span></p>
+        </div>
+    </div>
+
+    <div class="debug">
+        <p>@ModelAttribute method call count = <span th:text="${modelAttribCallCount}">modelAttribCallCount</span></p>
+    </div>
+
+    <form method="post" th:object="${taco}">
+        <div class="grid">
+            <div class="ingredient-group" id="wrap">
+                <h3>Designate your wrap:</h3>
+                <div th:each="ingredient, ingredientStat : ${wrap}">
+                    <input type="checkbox"
+                           th:field="*{ingredients}"
+                           th:value="${ingredient.id}" />
+                    <span th:text="${ingredient.name}">INGREDIENT</span>
+                    <br>
+<!--                    Debug info-->
+<!--                    <span th:text="${'Index: ' + ingredientStat.index + ', Count: ' + ingredientStat.count}"></span>-->
+                </div>
+                <span class="validation-error"
+                      th:if="${#fields.hasErrors('ingredients')}"
+                      th:errors="*{ingredients}">Ingredients Error</span>
+            </div>
+
+            <div class="ingredient-group" id="cheese">
+                <h3>Choose your cheese:</h3>
+                <div th:each="ingredient : ${cheese}">
+                    <input type="checkbox"
+                           th:field="*{ingredients}"
+                           th:value="${ingredient.id}" />
+                    <span th:text="${ingredient.name}">INGREDIENT</span>
+                    <br>
+                </div>
+            </div>
+
+            <div class="ingredient-group" id="protein">
+                <h3>Get your protein:</h3>
+                <div th:each="ingredient : ${protein}">
+                    <input type="checkbox"
+                           th:field="*{ingredients}"
+                           th:value="${ingredient.id}" />
+                    <span th:text="${ingredient.name}">INGREDIENT</span>
+                    <br>
+                </div>
+            </div>
+
+            <div class="ingredient-group" id="veggie">
+                <h3>Add veggies:</h3>
+                <div th:each="ingredient : ${veggie}">
+                    <input type="checkbox"
+                           th:field="*{ingredients}"
+                           th:value="${ingredient.id}" />
+                    <span th:text="${ingredient.name}">INGREDIENT</span>
+                    <br>
+                </div>
+            </div>
+
+            <div class="ingredient-group" id="sauce">
+                <h3>Select your sauce:</h3>
+                <div th:each="ingredient : ${sauce}">
+                    <input type="checkbox"
+                           th:field="*{ingredients}"
+                           th:value="${ingredient.id}" />
+                    <span th:text="${ingredient.name}">INGREDIENT</span>
+                    <br>
+                </div>
+            </div>
+
+        </div>
+
+        <div>
+            <h3>Name your taco creation:</h3>
+            <input type="text" th:field="*{name}" />
+            <span class="validation-error"
+                  th:if="${#fields.hasErrors('name')}"
+                  th:errors="*{name}">Name Error</span>
+            <br>
+
+            <button>Create Taco</button>
+        </div>
+    </form>
+
+</body>
+</html>

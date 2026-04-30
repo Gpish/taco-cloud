@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Confirmation</title>
+
+    <div class="debug">
+        <h3>Current Order List</h3>
+        <div class="debug order" th:each="taco : ${order.tacos}">
+            <p>Taco Name : <span th:text="${taco.name}"></span></p>
+            <p>Ingredients : <span th:each="ingredient : ${taco.ingredients}" th:text="${ingredient.name}"> Ingredient </span> </p>
+        </div>
+    </div>
+
+    <a th:href="@{/order/current}">Order</a>
+    <a th:href="@{/design}">Create another Taco</a>
+
+</head>
+<body>
+
+</body>
+</html>

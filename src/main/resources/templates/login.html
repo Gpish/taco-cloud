@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>Login to Taco Cloud</title>
+</head>
+<body>
+    <img src="../static/images/TacoCloud.png" th:src="@{/images/TacoCloud.png}" height="321" width="449" alt="Taco Cloud Logo"/>
+    <br>
+    <h1>Login:</h1>
+
+    <form method="post" th:action="@{/auth/login}" th:object="${loginDto}">
+        <label th:for="username">
+            Username: <input type="text" th:field="*{username}" id="username" />
+            <span class="validation-error"
+                  th:if="${#fields.hasErrors('username')}"
+                  th:errors="*{username}">Username Error</span>
+        </label>
+
+        <label th:for="password">
+            Name <input type="password" th:field="*{password}" id="password" />
+            <span class="validation-error"
+                  th:if="${#fields.hasErrors('password')}"
+                  th:errors="*{password}">Password Error</span>
+        </label>
+
+        <input type="submit" value="login">
+    </form>
+
+    <p>New here? <a th:href="@{/auth/register}">Signup</a> </p>
+
+
+</body>
+</html>

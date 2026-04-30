@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Taco Cloud</title>
+</head>
+<body>
+    <h1>Welcome to Taco Cloud</h1>
+    <img src="../static/images/TacoCloud.png" th:src="@{/images/TacoCloud.png}" height="321" width="449" alt="Taco Cloud Logo"/>
+
+    <h2>Sign up:</h2>
+    <form method="post" th:object="${userSignupDto}">
+
+        <label th:for="username">
+            Username: <input type="text" th:field="*{username}" id="username" />
+            <span class="validation-error"
+                  th:if="${#fields.hasErrors('username')}"
+                  th:errors="*{username}">Username Error</span>
+        </label>
+
+        <label th:for="password">
+            Name <input type="password" th:field="*{password}" id="password" />
+            <span class="validation-error"
+                  th:if="${#fields.hasErrors('password')}"
+                  th:errors="*{password}">Password Error</span>
+        </label>
+
+        <label th:for="email">
+            Name <input type="email" th:field="*{email}" id="email" />
+            <span class="validation-error"
+                  th:if="${#fields.hasErrors('email')}"
+                  th:errors="*{email}">Email Error</span>
+        </label>
+
+        <input type="submit" value="signup">
+    </form>
+</body>
+</html>
