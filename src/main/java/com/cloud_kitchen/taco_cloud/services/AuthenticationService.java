@@ -31,6 +31,6 @@ public class AuthenticationService implements IAuthenticationService {
     public boolean validateLogin(String username, String password) {
         User user = userRepository.findByUsername(username).get();
 
-        return user.getPassword().equals(passwordEncoder.encode(password));
+        return passwordEncoder.matches(password, user.getPassword());
     }
 }

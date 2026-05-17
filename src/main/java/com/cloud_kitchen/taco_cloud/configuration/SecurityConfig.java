@@ -36,11 +36,12 @@ public class SecurityConfig {
                 .headers(headers -> headers
                         .frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin))    // for h2 console
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/auth/**", "/static/**").permitAll()
+                        .requestMatchers("/", "/auth/**", "/images/**", "/css/**", "/js/**").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers(toH2Console()).permitAll()     // for h2 console
                         .anyRequest().hasRole("USER"))      // permit users with USER role
-                .httpBasic(Customizer.withDefaults())       // for login pop up
+//                .httpBasic(Customizer.withDefaults())       // for login pop up
+                .httpBasic(AbstractHttpConfigurer::disable)
                 .formLogin(form -> form
                         .loginPage("/auth/login")
                         .permitAll())
