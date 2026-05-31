@@ -12,16 +12,12 @@ import java.util.List;
 @Setter
 @Entity
 @Table(name = "orders")
-public class Order implements Serializable {
+public class Order extends BaseModel implements Serializable {
     /**
      *  Needs to implement Serializable since Order objects
      *  are stored in HTTP sessions and passed around
-     *  with network calls
+     *  within network calls
      */
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private Long id;
 
     @JoinColumn(name = "user_id")
     @ManyToOne

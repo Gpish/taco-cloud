@@ -1,5 +1,7 @@
 package com.cloud_kitchen.taco_cloud.services;
 
+import com.cloud_kitchen.taco_cloud.dtos.LoginRequestDto;
+import com.cloud_kitchen.taco_cloud.dtos.SignupRequestDto;
 import com.cloud_kitchen.taco_cloud.models.User;
 import com.cloud_kitchen.taco_cloud.repositories.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -19,17 +21,21 @@ public class AuthenticationService implements IAuthenticationService {
     }
 
     @Override
-    public User processNewUserRegistration(String username, String email, String password) {
-        return userRepository.save(new User(null,
-                username,
-                email,
-                passwordEncoder.encode(password))
-        );
+    public User processNewUserRegistration(SignupRequestDto signupRequestDto) {
+        User user = new User();
+
+        user.setEmail(signupRequestDto.getEmail());
+        user.setPassword(passwordEncoder.encode(signupRequestDto.getPassword()));
+
+        return userRepository.save(user);
     }
 
     @Override
-    public boolean validateLogin(String username, String password) {
-        User user = userRepository.findByUsername(username).get();
+    public boolean validateLogin(LoginRequestDto loginRequestDto) {
+        String email = loginRequestDto.email();
+        String password = loginRequestDto.password();
+
+        User user = userRepository.findByEmail(email).get();
 
         return passwordEncoder.matches(password, user.getPassword());
     }

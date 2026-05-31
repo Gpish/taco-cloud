@@ -1,0 +1,129 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    /* border: 1px solid blue; */
+    text-align: center;
+    min-height: 100vh;
+}
+
+header {
+    /* background-color: aliceblue; */
+    background-image: url('../images/taco-background-2.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100vh;
+    width: 100%;
+    color: #bb3b3bfb;
+    /* border: 1px solid red; */
+    /* padding-top: 3rem; */
+    /* padding-bottom: 5rem; */
+}
+
+header div.header-elements {
+    /* width: 50%; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: end;
+    /* column-gap: 2rem; */
+    padding-right: 3.5rem;
+    /* border: 1px solid black; */
+}
+
+.header-elements h1 {
+    /* margin-right: inherit; */
+    margin-bottom: 1rem;
+    margin-right: 4rem;
+    font-size: 2.5rem;
+    /* border: 1px solid black; */
+}
+
+.header-elements p {
+    /* padding-right: inherit; */
+    font-size: 1.5rem;
+    color: black;
+    width: 50%;
+    margin-right: 0.1rem;
+    /* max-width: 500px; */
+    /* border: 1px solid black; */
+}
+
+.taco-cloud-logo {
+    margin: 3rem 6rem 3rem 0;
+    /* margin-right: inherit;
+    margin-top: 6rem;
+    margin-bottom: 4.5rem; */
+    width: 449px;
+    height: 331px;
+    /* border: 1px solid black; */
+}
+
+.header-elements .header-navbar .header-navbar-list {
+    /* position: fixed; */
+    background-color: transparent;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+    display: flex;;
+    justify-content: flex-end;
+    list-style-type: none;
+    padding-right: inherit;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    /* border: 1px solid black; */
+}
+
+li.header-navbar-item {
+    /* margin: 0 1rem; */
+    margin-left: 3rem;
+    font-size: 1.2rem;
+    /* border: 1px solid black; */
+}
+
+.header-elements > a {
+    /* border: #bb3b3bfb solid 2px; */
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 0.1rem;
+    word-spacing: 0.2rem;
+    color: black;
+    font-size: 1.5rem;
+    background-color: #4731f3fb;
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    /* width: 50%; */
+    margin: 2rem 14rem 1rem 0;
+}
+
+.header-elements > a:hover, .header-elements > a:active {
+    background-color: #bb3b3bfb;
+    color: white;
+    /* border: black solid 2px; */
+}
+
+.header-elements .header-navbar .header-navbar-list .header-navbar-item a {
+    text-decoration: none;
+    letter-spacing: 0.1rem;
+    /* text-transform: uppercase; */
+    color: black;
+}
+
+.header-elements .header-navbar .header-navbar-list .header-navbar-item a:hover, .header-elements .header-navbar .header-navbar-list .header-navbar-item a:active {
+    color: #bb3b3bfb;
+    /* border: black solid 2px; */
+}
+
+main {
+    background-color: aliceblue;
+    /* border: 1px solid black; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

@@ -1,5 +1,6 @@
 package com.cloud_kitchen.taco_cloud.controllers;
 
+import com.cloud_kitchen.taco_cloud.dtos.CreateTacoRequestDto;
 import com.cloud_kitchen.taco_cloud.models.Ingredient;
 import com.cloud_kitchen.taco_cloud.models.IngredientType;
 import com.cloud_kitchen.taco_cloud.models.Order;
@@ -55,7 +56,8 @@ public class DesignController {
 
     @GetMapping
     public String designForm(Model model) {
-        model.addAttribute("taco", new Taco());
+        model.addAttribute("taco", new CreateTacoRequestDto());
+//        model.addAttribute("taco", new Taco());
 //        designCallCount++;
 //        model.addAttribute("designCallCount", designCallCount);
 
@@ -63,7 +65,7 @@ public class DesignController {
     }
 
     @PostMapping
-    public String processDesign(@Valid @ModelAttribute("taco") Taco taco,
+    public String processDesign(@Valid @ModelAttribute("taco") CreateTacoRequestDto taco,
                                 Errors errors,
                                 @ModelAttribute("order") Order order) {
         if  (errors.hasErrors()) {

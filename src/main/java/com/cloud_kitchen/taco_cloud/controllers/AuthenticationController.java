@@ -1,14 +1,10 @@
 package com.cloud_kitchen.taco_cloud.controllers;
 
 import com.cloud_kitchen.taco_cloud.dtos.LoginRequestDto;
-import com.cloud_kitchen.taco_cloud.dtos.UserSignupRequestDto;
-import com.cloud_kitchen.taco_cloud.models.User;
-import com.cloud_kitchen.taco_cloud.repositories.UserRepository;
+import com.cloud_kitchen.taco_cloud.dtos.SignupRequestDto;
 import com.cloud_kitchen.taco_cloud.services.IAuthenticationService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.Errors;
@@ -30,39 +26,38 @@ public class AuthenticationController {
 
     @GetMapping("/register")
     public String register(Model model) {
-        model.addAttribute("userSignupRequestDto", new UserSignupRequestDto());
+        model.addAttribute("signupRequestDto", new SignupRequestDto());
 
         return "signup";
     }
 
     @GetMapping("/login")
     public String login(Model model) {
-        model.addAttribute("loginRequestDto", new LoginRequestDto());
+        model.addAttribute("loginRequestDto", new LoginRequestDto(null, null));
 
         return "login";
     }
 
     @PostMapping("/register")
-    public String processRegistration(@Valid @ModelAttribute("userSignupRequestDto") UserSignupRequestDto userSignupDto,
+    public String processRegistration(@Valid @ModelAttribute("signupRequestDto") SignupRequestDto signupRequestDto,
                                       Errors errors) {
         if (errors.hasErrors()) {
             return "signup";
         }
 
-        authenticationService.processNewUserRegistration(userSignupDto.getUsername(),
-                userSignupDto.getEmail(),
-                userSignupDto.getPassword());
+        authenticationService.processNewUserRegistration(signupRequestDto);
 
         return "redirect:/auth/login";
     }
 
     @PostMapping("/login")
-    public String processLoginRequest(@Valid @ModelAttribute(name = "loginDto") LoginRequestDto loginDto, Errors errors) {
+    public String processLoginRequest(@Valid @ModelAttribute(name = "loginRequestDto") LoginRequestDto loginRequestDto,
+                                      Errors errors) {
         if (errors.hasErrors()) {
             return "login";
         }
 
-        if (authenticationService.validateLogin(loginDto.getUsername(), loginDto.getPassword())) {
+        if (authenticationService.validateLogin(loginRequestDto)) {
             return "design";
         }
 

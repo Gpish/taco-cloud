@@ -1,0 +1,114 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    /* border: 1px solid blue; */
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+main {
+    /* border: 1px solid red; */
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    /* width: 300px; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sign-up {
+    margin-top: 1rem;
+    background-color: black;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    letter-spacing: 1.5px;
+}
+
+fieldset {
+    /* border: 1px solid red; */
+    border-radius: 10px;
+    /* padding: 2rem; */
+    background-color: #fff;
+    /* width: 300px; */
+    /* height: 60%; */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    grid-template-columns: 1fr;
+    /* gap: 1rem; */
+    /* text-align: left; */
+}
+
+fieldset button {
+    /* padding: 0.5rem 1rem; */
+    width: 50%;
+    height: 50%;
+    margin: 12px auto;
+    background-color: #007BFF;
+    color: white;
+    /* border: 1px solid red; */
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+}
+
+fieldset button:hover {
+    background-color: greenyellow;
+}
+
+fieldset div {
+    /* width: 100%; */
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 0.5rem;
+    padding: 1rem;
+    font-size: 1.2rem;
+    /* border: 1px solid black; */
+}
+
+fieldset label {
+    /* margin-bottom: 5px; */
+    font-weight: bold;
+    /* color: #555; */
+    /* text-align: center; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* border: 1px solid black; */
+}
+
+fieldset div input {
+    grid-column: 2/-1;
+    font-size: 1.1rem;
+    padding: 5px;
+    border-radius: 6px;
+    /* border: 1px solid black;     */
+}
+
+legend {
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 0.5rem;
+    border-radius: 6px;
+    background-color: lightblue;
+    /* background-color: rebeccapurple; */
+    color: #333;
+    margin-bottom: 1.5rem;
+}

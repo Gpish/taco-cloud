@@ -13,7 +13,8 @@
         <p>GET call on designForm() count = <span th:text="${designCallCount}">designCallCount</span></p>
         <h3>Current state of Taco object</h3>
         <p>Taco Name : <span th:text="${taco.name}"></span></p>
-        <p>Ingredients : <span th:each="ingredient : ${taco.ingredients}" th:text="${ingredient.name}"> Ingredient </span></p>
+        <p>Ingredients : <span th:each="ingredient : ${taco.ingredients}" th:text="${ingredient}"> Ingredient </span></p>
+<!--        <p>Ingredients : <span th:each="ingredient : ${taco.ingredients}" th:text="${ingredient.name}"> Ingredient </span></p>-->
     </div>
 
     <div class="debug">
@@ -36,7 +37,7 @@
                     <input type="checkbox"
                            th:field="*{ingredients}"
                            th:value="${ingredient.id}" />
-                    <span th:text="${ingredient.name}">INGREDIENT</span>
+                    <span th:text="${ingredient.id}">INGREDIENT</span>
                     <br>
 <!--                    Debug info-->
 <!--                    <span th:text="${'Index: ' + ingredientStat.index + ', Count: ' + ingredientStat.count}"></span>-->

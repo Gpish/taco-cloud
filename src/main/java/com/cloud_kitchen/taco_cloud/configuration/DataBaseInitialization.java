@@ -48,10 +48,18 @@ public class DataBaseInitialization implements CommandLineRunner {
         }
 
         if (userRepository.count() == 0) {
-            List<User> allUsers = Arrays.asList(
-                    new User(null, "ivan", "guptaivan3@gmail.com", passwordEncoder.encode("passpass")),
-                    new User(null, "ishan", "ishan.gupta128@gmail.com", passwordEncoder.encode("pisspass"))
-            );
+            User ivan = new User();
+            ivan.setName("ivan");
+            ivan.setEmail("ivan.gupta@gmail.com");
+            ivan.setPassword(passwordEncoder.encode("passpass"));
+
+            User ishita = new User();
+            ishita.setName("ishita");
+            ishita.setEmail("ishita.gupta@gmail.com");
+            ishita.setPassword(passwordEncoder.encode("pisspass"));
+
+            List<User> allUsers = Arrays.asList(ivan, ishita);
+
             userRepository.saveAll(allUsers);
         }
     }

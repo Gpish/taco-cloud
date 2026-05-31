@@ -1,10 +1,12 @@
 package com.cloud_kitchen.taco_cloud.services;
 
+import com.cloud_kitchen.taco_cloud.dtos.LoginRequestDto;
+import com.cloud_kitchen.taco_cloud.dtos.SignupRequestDto;
 import com.cloud_kitchen.taco_cloud.models.User;
 
 public interface IAuthenticationService {
 
-    public User processNewUserRegistration(String username, String email, String password);
+    User processNewUserRegistration(SignupRequestDto signupRequestDto);
 
-    public boolean validateLogin(String username, String password);
+    boolean validateLogin(LoginRequestDto loginRequestDto);
 }

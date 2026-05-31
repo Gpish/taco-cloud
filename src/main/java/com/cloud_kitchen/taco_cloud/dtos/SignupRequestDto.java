@@ -8,17 +8,19 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class UserSignupRequestDto {
+public class SignupRequestDto {
 
-    @NotBlank(message = "Please provide an username")
-    private String username;
+    @NotBlank(message = "Please provide your name")
+    private String name;
 
-    @NotBlank
+    @NotBlank(message = "Email cannot be empty")
+    @Email(message = "Please provide a valid email")
+    private String email;
+
+    @NotBlank(message = "Password cannot be empty")
     @Size(min = 8, message = "Password must be at least 8 characters long")
     private String password;
 
-    @Email(message = "Please provide a valid email")
-    private String email;
 
 //    @NotBlank(message = "Street is required")
 //    private String street;

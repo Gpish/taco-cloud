@@ -9,7 +9,7 @@
     <img src="../static/images/TacoCloud.png" th:src="@{/images/TacoCloud.png}" height="321" width="449" alt="Taco Cloud Logo"/>
 
     <h2>Sign up:</h2>
-    <form method="post" th:object="${userSignupRequestDto}">
+    <form method="post" th:object="${signupRequestDto}">
 
         <span class="validation-error"
               th:if="${#fields.hasErrors('username')}"

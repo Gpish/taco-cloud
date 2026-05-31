@@ -2,33 +2,50 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
 <head>
     <meta charset="UTF-8">
-    <title>Login to Taco Cloud</title>
+    <title>Login - Taco Cloud</title>
+    <link rel="stylesheet" href="../static/css/login.css" th:href="@{/css/login.css}">
 </head>
 <body>
-    <img src="../static/images/TacoCloud.png" th:src="@{/images/TacoCloud.png}" height="321" width="449" alt="Taco Cloud Logo"/>
-    <br>
-    <h1>Login:</h1>
+<!--    <img src="../static/images/TacoCloud.png" th:src="@{/images/TacoCloud.png}" height="321" width="449" alt="Taco Cloud Logo"/>-->
+<!--    <br>-->
+<!--    <h1>Login:</h1>-->
 
-    <form method="post" th:action="@{/auth/login}" th:object="${loginRequestDto}">
+    <main>
+        <form method="post" th:action="@{/auth/login}" th:object="${loginRequestDto}">
+            <fieldset>
+                <legend>Login to Taco Cloud</legend>
+                <div>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
 
-        <span class="validation-error"
-              th:if="${#fields.hasErrors('username')}"
-              th:errors="*{username}">Username Error</span>
-        <label th:for="username">
-            Username: <input type="text" th:field="*{username}" id="username" />
-        </label>
+                <div>
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
 
-        <span class="validation-error"
-              th:if="${#fields.hasErrors('password')}"
-              th:errors="*{password}">Password Error</span>
-        <label th:for="password">
-            Password: <input type="password" th:field="*{password}" id="password" />
-        </label>
+                <button type="submit">Login</button>
+            </fieldset>
 
-        <input type="submit" value="login">
-    </form>
+<!--            <span class="validation-error"-->
+<!--                  th:if="${#fields.hasErrors('username')}"-->
+<!--                  th:errors="*{username}">Username Error</span>-->
+<!--            <label th:for="username">-->
+<!--                Username: <input type="text" th:field="*{username}" id="username" />-->
+<!--            </label>-->
 
-    <p>New here? <a th:href="@{/auth/register}">Signup</a> </p>
+<!--            <span class="validation-error"-->
+<!--                  th:if="${#fields.hasErrors('password')}"-->
+<!--                  th:errors="*{password}">Password Error</span>-->
+<!--            <label th:for="password">-->
+<!--                Password: <input type="password" th:field="*{password}" id="password" />-->
+<!--            </label>-->
+
+<!--            <input type="submit" value="login">-->
+        </form>
+
+        <p class="sign-up"><a th:href="@{/auth/register}">Sign Up</a></p>
+    </main>
 
 
 </body>

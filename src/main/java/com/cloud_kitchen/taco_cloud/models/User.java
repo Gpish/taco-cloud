@@ -16,18 +16,12 @@ import java.util.List;
 
 @Getter
 @Setter
-@AllArgsConstructor
-@NoArgsConstructor(access = AccessLevel.PRIVATE, force = true)
 @Entity
 @Table(name = "users")
-public class User implements UserDetails {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private Long id;
+public class User extends BaseModel implements UserDetails {
 
     @Column(nullable = false)
-    private String username;
+    private String name;
 
     @Column(nullable = false, unique = true)
     private String email;
@@ -73,7 +67,7 @@ public class User implements UserDetails {
 
     @Override
     public @NullMarked String getUsername() {
-        return username;
+        return name;
     }
 
     @Override
