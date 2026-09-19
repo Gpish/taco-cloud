@@ -11,9 +11,11 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Component
 public class EmailPasswordAuthenticationProvider implements AuthenticationProvider {
@@ -29,12 +31,12 @@ public class EmailPasswordAuthenticationProvider implements AuthenticationProvid
     @Override
     public @Nullable Authentication authenticate(Authentication authentication) throws AuthenticationException {
         String email = authentication.getPrincipal().toString();
-        String password = authentication.getCredentials().toString();
+        String password = Objects.requireNonNull(authentication.getCredentials()).toString();
 
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new BadCredentialsException("email not found"));
 
-        if (!passwordEncoder.matches(password, user.getPassword())) {
+        if (password == null || !passwordEncoder.matches(password, user.getPassword())) {
             throw new BadCredentialsException("password incorrect");
         }
 

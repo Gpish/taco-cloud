@@ -5,6 +5,7 @@ import com.cloud_kitchen.taco_cloud.dtos.SignupRequestDto;
 import com.cloud_kitchen.taco_cloud.services.IAuthenticationService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.Errors;
@@ -17,10 +18,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/auth")
 public class AuthenticationController {
 
-    @Autowired
     private final IAuthenticationService authenticationService;
 
-    public AuthenticationController(IAuthenticationService authenticationService) {
+    public AuthenticationController(@Qualifier("AuthenticationService") IAuthenticationService authenticationService) {
         this.authenticationService = authenticationService;
     }
 
@@ -58,6 +58,7 @@ public class AuthenticationController {
         }
 
         if (authenticationService.validateLogin(loginRequestDto)) {
+            System.out.println("Checking inside AuthController");
             return "design";
         }
 

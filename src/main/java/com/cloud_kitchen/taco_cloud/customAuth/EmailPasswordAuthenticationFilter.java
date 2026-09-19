@@ -11,25 +11,31 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.security.web.util.matcher.AndRequestMatcher;
 import org.springframework.security.web.util.matcher.RequestMatcher;
 import org.springframework.stereotype.Component;
+import org.springframework.util.AntPathMatcher;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 
-//@Component
+//@Component (if not a global filter(Tomcat level) then not a component)
 public class EmailPasswordAuthenticationFilter extends AbstractAuthenticationProcessingFilter {
 
     private final ObjectMapper objectMapper;
+    private final AuthenticationManager authenticationManager;
 
-    public EmailPasswordAuthenticationFilter(
-            @Value("/api/auth/login") String defaultProcessFilterUrl,
-            ObjectMapper objectMapper
+    public EmailPasswordAuthenticationFilter(RequestMatcher requiresAuthenticationRequestMatcher,
+                                             AuthenticationManager authenticationManager,
+                                             ObjectMapper objectMapper
     ) {
-        super(defaultProcessFilterUrl);
+        super(requiresAuthenticationRequestMatcher, authenticationManager);
         this.objectMapper = objectMapper;
+        this.authenticationManager = authenticationManager;
     }
 
     @Override
@@ -55,9 +61,15 @@ public class EmailPasswordAuthenticationFilter extends AbstractAuthenticationPro
             throw new BadCredentialsException("Password is blank");
         }
 
-        EmailPasswordAuthenticationToken emailPasswordAuthenticationToken =
+        EmailPasswordAuthenticationToken unauthenticatedEmailPasswordAuthenticationToken =
                 new EmailPasswordAuthenticationToken(email, password);
 
-        return this.getAuthenticationManager().authenticate(emailPasswordAuthenticationToken);
+//        custom provider called from here
+        Authentication authenticatedEmailPasswordAuthenticationToken =
+                authenticationManager.authenticate(unauthenticatedEmailPasswordAuthenticationToken);
+
+        System.out.println("Authenticated token is " + authenticatedEmailPasswordAuthenticationToken);
+
+        return authenticatedEmailPasswordAuthenticationToken;
     }
 }

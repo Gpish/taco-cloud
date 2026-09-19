@@ -1,21 +1,25 @@
 package com.cloud_kitchen.taco_cloud.controllers;
 
 import com.cloud_kitchen.taco_cloud.dtos.LoginRequestDto;
+import com.cloud_kitchen.taco_cloud.dtos.LoginResponseDto;
 import com.cloud_kitchen.taco_cloud.dtos.SignupRequestDto;
 import com.cloud_kitchen.taco_cloud.models.User;
 import com.cloud_kitchen.taco_cloud.services.IAuthenticationService;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 @RestController
-@RequestMapping(path = "/api/auth")
+@RequestMapping("/api/auth")
 public class AuthenticationRestController {
 
     private final IAuthenticationService authenticationService;
 
-    public AuthenticationRestController(IAuthenticationService authenticationService) {
+    public AuthenticationRestController(@Qualifier("AuthenticationService") IAuthenticationService authenticationService) {
         this.authenticationService = authenticationService;
     }
 
@@ -35,9 +39,13 @@ public class AuthenticationRestController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<String> login(@Valid @RequestBody LoginRequestDto loginRequestDto) {
+    public ResponseEntity<LoginResponseDto> login(@Valid @RequestBody LoginRequestDto loginRequestDto) {
         Boolean authentic = authenticationService.validateLogin(loginRequestDto);
+        System.out.println("checking authenticity here " + authentic);
 
-        return new ResponseEntity<>(authentic.toString(), HttpStatus.OK);
+        LoginResponseDto responseDto = new LoginResponseDto();
+        responseDto.setToken(UUID.randomUUID().toString());
+
+        return new ResponseEntity<>(responseDto, HttpStatus.OK);
     }
 }
